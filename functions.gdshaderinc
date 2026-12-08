@@ -47,12 +47,11 @@ float sdHeart( in vec2 p ) {
 						dot2(p-0.5*max(p.x+p.y,0.0)))) * sign(p.x-p.y);
 }
 
-float sdVesica(vec2 p, float r, float d) {
-    p = abs(p);
-
-    float b = sqrt(r*r-d*d);  // can delay this sqrt by rewriting the comparison
-    return ((p.y-b)*d > p.x*b) ? length(p-vec2(0.0,b))*sign(d)
-                               : length(p-vec2(-d,0.0))-r;
+float sdVesica(vec2 p, float r, float d, float sharp) {
+	p = abs(p);
+	float b = sqrt(r*r-d*d);  // can delay this sqrt by rewriting the comparison
+	return (((p.y-b)*d > p.x*b) ? length(p-vec2(0.0,b))*sign(d)
+								: length(p-vec2(-d,0.0))-r) * sharp;
 }
 
 // EFFECTS
@@ -108,7 +107,7 @@ float Quatrefoil(vec2 uv, float radius, float sharp) {
 	return e3;
 }
 
-float rosace(vec2 position, float shape) {
+float rosace(vec2 position, float shape, float sharp) {
 	float d1 = abs(sdCircle(position, 0.6, 80.0));
 	
 	float halfpi = 1.57;
@@ -119,7 +118,7 @@ float rosace(vec2 position, float shape) {
 		float halfpi = 1.57;
 		float a = float(i) * TAU / 10.0;
 		vec2 p = rot(a) * position;
-		d3 = min(d3, abs(sdVesica(p + vec2(0.0, 0.3), 0.5, shape)) * 80.0);
+		d3 = min(d3, abs(sdVesica(p + vec2(0.0, 0.3), 0.5, shape, sharp)));
 		//halfpi = halfpi * 2.0;
 	}
 	float e1 = UNION(d1, d2);
@@ -144,4 +143,3 @@ float square_circle(vec2 uv, int duplication, float size) {
 	}
 	return d2;
 }
-
