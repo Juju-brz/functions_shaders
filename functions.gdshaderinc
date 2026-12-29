@@ -60,14 +60,15 @@ float vortex(vec2 uv, float radius, float duplication) {
     float f = fract(sdCircle(uv, radius, duplication));
     return f;
 }
-// REPEAT
-vec2 repeat(vec2 uv, float spacing) {
-	return mod(uv, spacing) - 0.5 * spacing;
-}
 
-vec2 repeat2(vec2 uv, float spacing) {
-	return fract(uv * spacing);
-}
+// // REPEAT
+// vec2 repeat(vec2 uv, float spacing) {
+// 	return mod(uv, spacing) - 0.5 * spacing;
+// }
+//
+// vec2 repeat2(vec2 uv, float spacing) {
+// 	return fract(uv * spacing);
+// }
 
 
 // BOOLEAN //
