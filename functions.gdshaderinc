@@ -61,15 +61,6 @@ float vortex(vec2 uv, float radius, float duplication) {
     return f;
 }
 
-// // REPEAT
-// vec2 repeat(vec2 uv, float spacing) {
-// 	return mod(uv, spacing) - 0.5 * spacing;
-// }
-//
-// vec2 repeat2(vec2 uv, float spacing) {
-// 	return fract(uv * spacing);
-// }
-
 
 // BOOLEAN //
 float UNION (float a, float b) {
@@ -92,7 +83,8 @@ float EXCLUSION(float a, float b) {
 //TRANSFORM //
 mat2 rot(float a) {
 	float c = cos(a), s = sin(a);
-	return mat2(vec2(c, -s), vec2(s, c));
+	return mat2(vec2(c, -s),
+				vec2(s,  c));
 }
 
 mat3 translate2d(vec2 t) {
